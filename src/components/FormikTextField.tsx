@@ -1,5 +1,5 @@
 import type { TextFieldProps } from '@mui/material/TextField';
-import { useField } from 'formik';
+import { useField, useFormikContext } from 'formik';
 import { useCallback, type ChangeEvent } from 'react';
 import { TextField } from './text-field';
 
@@ -16,7 +16,8 @@ export function FormikTextField({
     ...restProps
 }: FormikTextFieldProps) {
     const [field, meta, helpers] = useField(name);
-    const error = Boolean(meta.touched && meta.error);
+    const { submitCount } = useFormikContext();
+    const error = Boolean((meta.touched || submitCount > 0) && meta.error);
     const handleChange = useCallback(
         (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
             if (event.target.value === '') {

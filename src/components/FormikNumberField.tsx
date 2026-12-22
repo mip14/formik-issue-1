@@ -1,6 +1,6 @@
 import type { TextFieldProps } from '@mui/material/TextField';
-import { useField } from 'formik';
-import { useCallback, useState, type ChangeEvent } from 'react';
+import { useField, useFormikContext } from 'formik';
+import { useCallback, useState, type ChangeEvent, useEffect } from 'react';
 import z from 'zod';
 import { TextField } from './text-field';
 
@@ -17,10 +17,16 @@ export function FormikNumberField({
     ...restProps
 }: FormikNumberFieldProps) {
     const [field, meta, helpers] = useField(name);
+    const { submitCount } = useFormikContext();
     const [stringValue, setStringValue] = useState(() =>
         field.value ? `${field.value}` : ''
     );
-    const error = Boolean(meta.touched && meta.error);
+    const error = Boolean((meta.touched || submitCount > 0) && meta.error);
+
+    useEffect(() => {
+        setStringValue(field.value == null ? '' : String(field.value));
+    }, [field.value]);
+
     const handleChange = useCallback(
         (event: ChangeEvent<HTMLInputElement>) => {
             const { value } = event.target;
