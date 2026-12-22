@@ -24,7 +24,12 @@ export function FormikNumberField({
     const error = Boolean((meta.touched || submitCount > 0) && meta.error);
 
     useEffect(() => {
-        setStringValue(field.value == null ? '' : String(field.value));
+        setStringValue((prev) => {
+            const parsed = prev === '' ? undefined : Number(prev);
+            if (Object.is(parsed, field.value)) return prev;
+
+            return field.value == null ? '' : String(field.value);
+        });
     }, [field.value]);
 
     const handleChange = useCallback(
