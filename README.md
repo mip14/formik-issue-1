@@ -1,3 +1,11 @@
+![React](https://img.shields.io/badge/React-19.3.1-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.4.2-646CFF?logo=vite&logoColor=white)
+![Formik](https://img.shields.io/badge/Formik-2.4.9-2563EB)
+![Zod](https://img.shields.io/badge/Zod-4.6.7-3068B7)
+![MUI](https://img.shields.io/badge/MUI-9.6.0-007FFF?logo=mui&logoColor=white)
+![Emotion](https://img.shields.io/badge/Emotion-11.14.0-DB7093)
+![Prettier](https://img.shields.io/badge/Prettier-3.10.2-F7B93E?logo=prettier&logoColor=black)
 # Тестовое задание для Frontend-разработчика
 
 ## Описание
@@ -8,15 +16,6 @@
 В процессе разработки была обнаружена проблема с отображением ошибок
 валидации. Вам предстоит самостоятельно разобраться в причинах такого
 поведения и предложить решение.
-
-## Технологический стек
-
-- [React](https://react.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Formik](https://formik.org/)
-- [Zod](https://zod.dev/)
-- [zod-formik-adapter](https://github.com/robertLichtnow/zod-formik-adapter)
-- [Material UI](https://mui.com/)
 
 ## Постановка задачи
 
@@ -36,12 +35,11 @@
    технологический стек и правила валидации. Изменять исходный код
    Formik нельзя.
 
-## Формат сдачи
+## Решение
 
-Пришлите ссылку на GitHub-репозиторий с выполненным заданием.
-Можно использовать форк текущего проекта.
+**Причина проблемы:** начальное состояние формы не содержало поле `text`, хотя оно предусмотрено Zod-схемой. 
+Кроме того, тип `Values` был объявлен вручную как частичный, из-за чего не соответствовал структуре данных, ожидаемой схемой.
 
-В README добавьте раздел «Решение», в котором кратко опишите:
+**Внесённые изменения:** добавлено поле `text` в начальное состояние формы. Тип `Values` теперь выводится непосредственно из Zod-схемы с помощью `z.infer<typeof schema>`.
 
-- Причину возникновения проблемы.
-- Внесённые изменения и обоснование выбранного подхода.
+**Обоснование подхода:** начальное состояние теперь содержит все поля, необходимые форме, а тип данных автоматически синхронизирован со схемой. Это исключает дублирование описания типов и снижает риск их расхождения при изменении схемы.

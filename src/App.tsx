@@ -34,8 +34,8 @@ const schema = z.object({
     number: z.number().min(0),
 });
 
-type Values = { text?: string; number?: number };
-const values: Values = { number: -1 };
+type Values = z.infer<typeof schema>
+const values: Values = { text: "", number: -1 };
 
 export default function App() {
     const [submitted, setSubmitted] = useState<Values | null>(null);
