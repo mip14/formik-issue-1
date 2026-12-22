@@ -1,3 +1,11 @@
+![React](https://img.shields.io/badge/React-19.3.1-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.4.2-646CFF?logo=vite&logoColor=white)
+![Formik](https://img.shields.io/badge/Formik-2.4.9-2563EB)
+![Zod](https://img.shields.io/badge/Zod-4.6.7-3068B7)
+![MUI](https://img.shields.io/badge/MUI-9.6.0-007FFF?logo=mui&logoColor=white)
+![Emotion](https://img.shields.io/badge/Emotion-11.14.0-DB7093)
+![Prettier](https://img.shields.io/badge/Prettier-3.10.2-F7B93E?logo=prettier&logoColor=black)
 # Тестовое задание для Frontend-разработчика
 
 ## Описание
@@ -8,15 +16,6 @@
 В процессе разработки была обнаружена проблема с отображением ошибок
 валидации. Вам предстоит самостоятельно разобраться в причинах такого
 поведения и предложить решение.
-
-## Технологический стек
-
-- [React](https://react.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Formik](https://formik.org/)
-- [Zod](https://zod.dev/)
-- [zod-formik-adapter](https://github.com/robertLichtnow/zod-formik-adapter)
-- [Material UI](https://mui.com/)
 
 ## Постановка задачи
 
@@ -36,12 +35,21 @@
    технологический стек и правила валидации. Изменять исходный код
    Formik нельзя.
 
-## Формат сдачи
+## Решение
 
-Пришлите ссылку на GitHub-репозиторий с выполненным заданием.
-Можно использовать форк текущего проекта.
+**Причина проблемы:**
+- При отправке формы Formik заново формирует `touched` на основе текущего `values` (`SUBMIT_ATTEMPT`).
+- При передаче `undefined` функция `setIn` удаляет соответствующий ключ из `values`.
+- В результате поле может отсутствовать в `touched`, поэтому проверка `meta.touched && meta.error` не позволяет отобразить ошибку.
 
-В README добавьте раздел «Решение», в котором кратко опишите:
+**Внесённые изменения:**
+1. Добавлено отсутствующее поле `text` в начальное состояние формы. Тип `Values` теперь выводится из Zod-схемы с помощью `z.infer<typeof schema>`.
+2. Условие отображения ошибок изменено: теперь учитывается `submitCount`, поэтому ошибки отображаются после отправки формы, даже если поле отсутствует в `touched`.
+3. Добавлен сброс формы после успешной отправки с помощью `resetForm()`.
+4. Добавлена синхронизация локального состояния числового поля со значением Formik через `useEffect`, чтобы после сброса отображалось актуальное начальное значение.
 
-- Причину возникновения проблемы.
-- Внесённые изменения и обоснование выбранного подхода.
+**Обоснование подхода:**
+- `submitCount` позволяет показывать ошибки после попытки отправки независимо от наличия поля в `touched`.
+- Единая структура `initialValues` и Zod-схемы исключает расхождение типов и начальных значений.
+- `resetForm()` возвращает форму к начальному состоянию.
+- Синхронизация через `useEffect` предотвращает рассогласование локального значения input и состояния Formik.
